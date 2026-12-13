@@ -101,14 +101,6 @@ function createServer() {
         fs.writeFileSync(DB_FILE, JSON.stringify(expense, null, 2));
 
         res.statusCode = 200;
-
-        if (contentType && contentType.includes('application/json')) {
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(expense));
-
-          return;
-        }
-
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.end(resultPage(expense));
       });
